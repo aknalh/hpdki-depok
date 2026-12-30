@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Perbarui Profil | HPDKI Depok</title>
+<style>
+:root{color-scheme:light;--green:#103c2b;--gold:#c9a34d;--ink:#183c2c;--muted:#69786e;--line:#dfe8df}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:#f3f7f1;color:var(--ink)}
+body{display:block!important;visibility:visible!important;opacity:1!important}
+.pe-top{min-height:76px;background:#062d21;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1000px)/2));gap:12px}
+.pe-brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}.pe-brand img{width:44px;height:44px;object-fit:contain;border-radius:8px}.pe-brand small{display:block;font-size:9px;letter-spacing:1.4px;font-weight:400;color:#c9d8cf;margin-top:4px}
+.pe-top>a:last-child{color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.pe-wrap{max-width:900px;margin:34px auto 70px;padding:0 16px}.pe-kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#397454}.pe-wrap h1{font-size:clamp(34px,6vw,48px);margin:10px 0;color:#123d2b}.pe-wrap h1 em{font-style:normal;color:var(--gold)}.pe-intro{color:var(--muted);line-height:1.65;margin:0 0 22px}
+.pe-card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #143d290c}
+#peLoading{min-height:62px;line-height:1.6;color:#315b43}#profileForm[hidden], [hidden]{display:none!important}
+.pe-photo-row{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #edf1eb}.pe-avatar{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#e7efe8;color:#174632;font-size:23px;font-weight:bold;border:3px solid #e0c77d;flex:none}.pe-avatar img{width:100%;height:100%;object-fit:cover}.pe-photo-controls p{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.pe-upload,.pe-secondary,.pe-primary{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}.pe-upload,.pe-primary{background:var(--green);color:#fff;border:1px solid var(--green)}.pe-secondary{background:#fff;color:var(--green);border:1px solid var(--line)}.pe-text-btn{border:0;background:none;color:#9c5147;font-weight:700;padding:10px;cursor:pointer}
+.pe-section{padding:22px 0;border-bottom:1px solid #edf1eb}.pe-section-title{display:flex;gap:12px;margin-bottom:16px}.pe-section-title>span{background:#eef4ed;color:#397454;padding:9px;border-radius:9px;font-weight:bold}.pe-section-title h2{font-size:18px;margin:0 0 4px}.pe-section-title p{font-size:12px;color:var(--muted);margin:0}.pe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pe-grid label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#40594a}.pe-grid input,.pe-grid textarea,.pe-grid select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa;color:#203d2d;font:14px Arial}.pe-grid small{font-size:11px;color:#879187;font-weight:400}.pe-wide{grid-column:1/-1}
+.pe-map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}.pe-map-head small{display:block;color:var(--muted);margin-top:5px}.pe-map{height:230px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.pe-consent{font-size:12px;line-height:1.6}.pe-consent label{display:flex;gap:9px}.pe-consent p{color:var(--muted)}.pe-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:18px}.pe-status{font-size:13px;line-height:1.6;margin-top:12px;color:#286c49}.pe-status.error{color:#a33b32}
+@media(max-width:620px){.pe-top{padding:10px 14px}.pe-brand img{width:38px;height:38px}.pe-top>a:last-child{font-size:11px}.pe-wrap{margin:24px auto 45px}.pe-card{padding:16px}.pe-grid{grid-template-columns:1fr}.pe-wide{grid-column:auto}.pe-map-head{align-items:flex-start;flex-direction:column}.pe-actions>*{flex:1}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="pe-top">
+<a class="pe-brand" href="/"><img src="/assets/logo-hpdki-depok-transparent.png" alt="HPDKI"><span>HPDKI<small>PENGELOLAAN AKUN · DEPOK</small></span></a>
+<a href="/">← Kembali ke website</a>
+</header>
+<main class="pe-wrap">
+<div class="pe-kicker">PENGELOLAAN AKUN HPDKI</div>
+<h1>Perbarui <em>Profil.</em></h1>
+<p class="pe-intro">Lengkapi dan simpan profil Anda. Untuk akun yang belum menjadi anggota, penyimpanan profil akan otomatis mengirimkan permintaan keanggotaan HPDKI Depok kepada pengurus.</p>
+<section id="peLoading" class="pe-card">Memeriksa sesi akun…</section>
+<form id="profileForm" class="pe-card" hidden>
+<div class="pe-photo-row"><div class="pe-avatar" id="avatarPreview">HP</div><div class="pe-photo-controls"><b>Foto profil</b><p>JPG, PNG, atau WebP. Maksimal 5 MB.</p><label class="pe-upload">Pilih foto<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button id="removeAvatar" class="pe-text-btn" type="button">Hapus foto</button></div></div>
+<div class="pe-section"><div class="pe-section-title"><span>01</span><div><h2>Informasi akun</h2><p>Informasi dasar akun website Anda.</p></div></div><div class="pe-grid">
+<label>Nama tampilan<input id="fullName" required maxlength="160"></label><label>Email akun<input id="email" type="email" readonly disabled><small>Email login tidak diubah dari halaman ini.</small></label><label>Nomor WhatsApp<input id="phone" type="tel" maxlength="30" placeholder="08xxxxxxxxxx"></label></div></div>
+<div class="pe-section"><div class="pe-section-title"><span>02</span><div><h2>Alamat & biodata</h2><p>Data alamat untuk komunikasi dan administrasi organisasi.</p></div></div><div class="pe-grid">
+<label class="pe-wide">Nama jalan / alamat lengkap<textarea id="street" rows="2"></textarea></label><label>Kelurahan<input id="village"></label><label>Kecamatan<input id="district"></label><label>Kota / Kabupaten<input id="city" value="Depok"></label></div></div>
+<div class="pe-section"><div class="pe-section-title"><span>03</span><div><h2>Informasi pondok ternak</h2><p>Informasi usaha dan lokasi kandang.</p></div></div><div class="pe-grid">
+<label>Nama pondok ternak<input id="farmName"></label><label>Website pondok ternak<input id="website" type="url" placeholder="https://"></label><label>Jenis usaha<select id="livestock"><option value="">Pilih jenis usaha</option><option>Peternak domba</option><option>Peternak kambing</option><option>Domba dan kambing</option><option>Aqiqah / kurban</option><option>Pendukung usaha peternakan</option></select></label><label class="pe-wide">Informasi tambahan<textarea id="message" rows="3"></textarea></label></div>
+<div class="pe-map-head"><div><b>Lokasi pondok ternak</b><small>Ketuk peta untuk menentukan titik atau gunakan GPS.</small></div><button id="useGps" type="button" class="pe-secondary">Gunakan GPS saya</button></div><div id="profileMap" class="pe-map"></div><div class="pe-grid" style="margin-top:12px"><label>Latitude<input id="latitude" readonly></label><label>Longitude<input id="longitude" readonly></label></div></div>
+<div id="registrationConsentSection" class="pe-section pe-consent">
+<div style="background:#fff8e8;border:1px solid #ead8a4;border-radius:12px;padding:15px;margin-bottom:16px">
+<strong style="display:block;color:#604a17;margin-bottom:6px">Biaya registrasi keanggotaan</strong>
+<p style="margin:0;color:#665b3e">Setelah mengirimkan profil, silakan melakukan pembayaran biaya registrasi anggota sebesar <strong>Rp100.000,-</strong> dan konfirmasi pembayaran melalui kontak Admin HPDKI Depok. Pengajuan akan ditinjau dan disetujui oleh pengurus setelah pembayaran diverifikasi. Pengiriman formulir tidak otomatis mengaktifkan keanggotaan.</p>
+</div>
+<p style="margin:0 0 14px;color:#665b3e">Dengan menyimpan profil yang telah dilengkapi, sistem otomatis mengirimkan permintaan keanggotaan kepada pengurus. Biaya registrasi sebesar <strong>Rp100.000,-</strong> dibayarkan setelah pengajuan tercatat. Admin akan memverifikasi pembayaran sebelum persetujuan. Penyimpanan profil tidak langsung mengaktifkan keanggotaan.</p>
+<label><input id="publicProfile" type="checkbox"> Saya menyetujui foto profil serta informasi profil dan usaha dasar ditampilkan pada Direktori Anggota setelah memenuhi ketentuan publikasi HPDKI. Nomor WhatsApp dan email akun tidak ditampilkan.</label>
+<p>Nama legal dan nomor anggota yang sudah disahkan pengurus tidak dapat diubah melalui halaman ini. Nomor anggota resmi diterbitkan setelah pengurus menyetujui pengajuan.</p>
+</div>
+<div id="saveStatus" class="pe-status" role="status" aria-live="polite"></div>
+<div id="submissionComplete" class="pe-card" hidden style="margin:20px 0 0;background:#eff7ef;border:1px solid #cfe3d0">
+ <div style="display:flex;align-items:flex-start;gap:12px"><div aria-hidden="true" style="width:38px;height:38px;flex:none;border-radius:50%;background:#d9eddd;color:#17613a;display:grid;place-items:center;font-size:22px;font-weight:800">✓</div><div>
+ <h2 style="margin:2px 0 8px;font-size:20px;color:#174b31">Pengajuan Anda sudah tercatat</h2>
+ <p id="submissionCompleteText" style="margin:0;color:#456452;line-height:1.65">Pengajuan keanggotaan HPDKI Depok sedang menunggu pemeriksaan pengurus.</p></div></div>
+ <div style="margin-top:18px;padding-top:15px;border-top:1px solid #d5e6d6"><a href="/" class="pe-primary" style="width:100%;text-decoration:none">Kembali ke Website HPDKI</a></div>
+</div>
+<div id="profileActions" class="pe-actions"><a href="/" class="pe-secondary">Batal</a><button id="saveProfile" type="submit" class="pe-primary">Simpan Profil & Ajukan Keanggotaan</button></div>
+</form>
+</main>
+<script src="/assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/profile-editor.js?v=17.2.0"></script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HPDKI Member Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/member-center.css">
+</head>
+<body class="member-center-body">
+<header class="mc-top"><a class="mc-brand" href="index.html"><img src="assets/logo-hpdki-depok-transparent.png" alt="HPDKI"><span><b>HPDKI</b><small>MEMBER CENTER · DEPOK</small></span></a><a href="index.html">← Kembali ke website</a></header>
+<main class="mc-wrap">
+<section id="mcLogin" class="mc-login">
+ <div class="mc-kicker">PORTAL RESMI ANGGOTA</div><h1>Selamat datang di<br><em>Member Center.</em></h1>
+ <p>Login menggunakan akun HPDKI yang telah ditautkan oleh pengurus ke data keanggotaan Anda.</p>
+ <form id="mcLoginForm" class="mc-card">
+  <label>Email akun<input type="email" name="email" autocomplete="username" required placeholder="nama@email.com"></label>
+  <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Password akun"></label>
+  <button class="mc-btn" type="submit">Login Anggota ↗</button>
+  <button class="mc-link" id="mcForgot" type="button">Lupa password?</button>
+  <div class="mc-status" id="mcLoginStatus" role="status"></div>
+ </form>
+ <p class="mc-help">Belum dapat login? Pastikan akun Anda sudah dibuat dan ditautkan ke data anggota oleh pengurus HPDKI.</p>
+</section>
+<section id="mcDashboard" hidden>
+ <div class="mc-heading mc-heading-with-action"><div><div class="mc-kicker">HPDKI MEMBER CENTER</div><h1>Ruang Anggota.</h1><p>Kelola identitas dan informasi usaha peternakan Anda.</p></div><a class="mc-message-entry" href="messenger.html" aria-label="Buka Pesan HPDKI"><span class="mc-message-sheep" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation"><path d="M13.2 27.8c-3.7-.2-6.2-3-5.8-6.2.3-2.5 2.2-4.3 4.6-4.7.4-4 3.6-6.8 7.4-6.8 2.2 0 4.2.9 5.5 2.5 1.4-2 3.6-3.1 6-3.1 4.1 0 7.4 3.2 7.4 7.2 2.9.8 4.8 3.3 4.8 6.2 0 3.4-2.7 6.2-6.2 6.2H13.2Z"/><path d="M15 28v8.2m18-8.2v8.2M12.5 36.5h5m12 0h5M36.8 18.2c2.8-1.3 5.1-.1 5.1 2.2 0 1.8-1.5 3-3.4 3.1M11.7 17.1c-2.4-2.1-5.2-1.2-5.2 1.1 0 1.6 1.2 2.6 3 2.9"/><path d="M20 17.5c1.1-1.3 2.5-1.3 3.5 0m3.2-1.1c1.1-1.3 2.5-1.3 3.5 0m-7.4 5.1h.1m5.2 0h.1"/></svg></span><b>Pesan</b></a></div>
+<section class="mc-card-section" aria-label="Kartu anggota digital">
+ <div class="mc-livestock-heading"><div><div class="mc-kicker">IDENTITAS RESMI ANGGOTA</div><h2>Kartu <em>Anggota HPDKI.</em></h2><p>Kartu digital untuk anggota yang telah disetujui dan berstatus aktif. Dapat diunduh atau dicetak ukuran ATM.</p></div><button class="mc-btn mc-btn-small" id="mcLoadMemberCard" type="button">Tampilkan kartu</button></div>
+ <div id="mcMemberCardStatus" class="mc-status" role="status">Tekan “Tampilkan kartu” untuk memuat kartu anggota.</div>
+ <div id="mcMemberCardArea" hidden>
+  <article class="hpdki-id-card" id="hpdkiIdCard"><div class="id-card-top"><img src="assets/logo-hpdki-depok-transparent.png" alt="Logo HPDKI"><div><b>HPDKI</b><small>DEWAN PIMPINAN CABANG KOTA DEPOK</small></div><span>KARTU ANGGOTA</span></div><div class="id-card-body"><img id="mcCardAvatar" class="id-card-avatar" alt="Foto anggota"><div class="id-card-data"><small>NOMOR ANGGOTA</small><strong id="mcCardNumber">-</strong><h3 id="mcCardName">-</h3><p id="mcCardRegion">-</p><span class="id-card-active">● ANGGOTA AKTIF</span></div><div id="mcCardQr" class="id-card-qr" aria-label="QR verifikasi"></div></div><div class="id-card-foot">HIMPUNAN PETERNAK DOMBA & KAMBING INDONESIA · KOTA DEPOK</div></article>
+  <div class="mc-card-actions"><button class="mc-btn" id="mcPrintMemberCard" type="button">Cetak / Simpan PDF</button><button class="mc-btn mc-btn-outline" id="mcShowCardDetails" type="button">Detail keanggotaan</button></div>
+  <div id="mcCardDetails" class="mc-card-details" hidden></div>
+  <p class="mc-card-note">QR Code digunakan untuk memverifikasi nomor dan status keanggotaan. Jangan bagikan kartu kepada pihak yang tidak berkepentingan.</p>
+ </div>
+</section>
+<section class="mc-livestock-card" aria-label="Kelola peternakan saya">
+ <div class="mc-livestock-heading">
+  <div><div class="mc-kicker">RUANG USAHA ANGGOTA</div><h2>Data <em>Peternakan.</em></h2><p>Kelola profil kandang dan populasi ternak Anda. Data yang disimpan akan diperiksa pengurus sebelum ditampilkan di direktori publik.</p></div>
+  <button class="mc-btn mc-btn-small mc-livestock-open" id="mcOpenLivestock" type="button">＋ Kelola data</button>
+ </div>
+ <div class="mc-livestock-overview"><div class="mc-livestock-overview-icon">⌂</div><div class="mc-livestock-overview-copy"><b>Portofolio peternakan</b><span>Informasi usaha, jenis ternak, populasi, dan lokasi kandang.</span></div><div id="mcLivestockCount" class="mc-livestock-count">Memuat…</div></div>
+ <div id="mcLivestockList" class="mc-livestock-list-compact" aria-live="polite">Memuat data peternakan…</div>
+ <dialog id="mcLivestockDialog" class="mc-livestock-dialog">
+  <div class="mc-livestock-dialog-head"><div><div class="mc-kicker">DATA USAHA ANGGOTA</div><h2>Kelola <em>Peternakan.</em></h2><p>Lengkapi informasi usaha peternakan Anda.</p></div><button type="button" id="mcCloseLivestock" class="mc-dialog-close" aria-label="Tutup">×</button></div>
+  <form id="mcLivestockForm" class="admin-form">
+   <input type="hidden" name="id">
+   <div class="mc-form-section-label">Informasi usaha</div>
+   <div class="admin-grid">
+    <label>Nama peternakan<input name="farm_name" required maxlength="160" placeholder="Contoh: Berkah Farm"></label>
+    <label>Jenis ternak<select name="species" required><option value="">Pilih jenis</option><option value="kambing">Kambing</option><option value="domba">Domba</option><option value="sapi">Sapi</option></select></label>
+    <label>Ras<input name="breed" placeholder="PE, Boer, Garut, dll."></label>
+    <label>Fokus usaha<select name="purpose"><option>Pembibitan</option><option>Penggemukan</option><option>Aqiqah</option><option>Kurban</option><option>Produksi susu</option><option>Campuran</option></select></label>
+    <label>Jumlah populasi (ekor)<input name="count" type="number" min="0" required></label>
+    <label>Jumlah tersedia dijual<input name="available_count" type="number" min="0" value="0"></label>
+   </div>
+   <div class="mc-form-section-label">Lokasi dan publikasi</div>
+   <div class="admin-grid">
+    <label>Kecamatan<input name="district"></label><label>Kelurahan<input name="village"></label>
+    <label>Alamat kandang<input name="location" placeholder="Alamat tertulis kandang (opsional)"></label><label>Website peternakan<input name="website_url" type="url" placeholder="https://"></label>
+    <div class="mc-form-wide mc-gps-box"><b>Lokasi GPS kandang</b><p>Ambil titik koordinat saat Anda berada di lokasi kandang. Titik GPS ini yang digunakan untuk petunjuk arah pada website publik.</p><div class="mc-gps-actions"><button class="mc-btn mc-btn-small" type="button" id="mcLivestockUseGps">◎ Ambil Lokasi GPS</button><button class="mc-link" type="button" id="mcLivestockClearGps">Hapus titik</button></div><div class="mc-gps-coordinates"><label>Latitude<input name="farm_latitude" id="mcLivestockLatitude" readonly inputmode="decimal" placeholder="Belum diambil"></label><label>Longitude<input name="farm_longitude" id="mcLivestockLongitude" readonly inputmode="decimal" placeholder="Belum diambil"></label></div><small id="mcLivestockGpsStatus" role="status">GPS belum direkam.</small></div>
+    <label class="mc-form-wide">Foto kandang / ternak<input name="livestock_photo_file" type="file" accept="image/jpeg,image/png,image/webp"><small class="admin-note">Unggah dari galeri atau penyimpanan perangkat. JPG, PNG, WEBP maksimal 5 MB. URL foto tidak digunakan.</small><div id="mcLivestockPhotoPreview" class="admin-image-preview"><span>Belum ada foto dipilih</span></div><input name="photo_url_current" type="hidden"></label>
+    <label class="mc-form-wide">Deskripsi<textarea name="notes" rows="3"></textarea></label>
+   </div>
+   <div class="mc-livestock-actions"><button class="mc-btn" type="submit">Simpan data peternakan</button><button class="mc-link" id="mcLivestockCancel" type="button" hidden>Batal edit</button></div><div id="mcLivestockStatus" class="mc-status" role="status"></div>
+  </form>
+ </dialog>
+</section>
+</section>
+</main>
+<script src="assets/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/member-center.js"></script>
+</body></html>

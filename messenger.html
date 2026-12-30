@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pesan Anggota · HPDKI Depok</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/member-center.css"></head><body class="member-center-body"><header class="mc-top"><a class="mc-brand" href="index.html"><img src="assets/logo-hpdki-depok-transparent.png" alt="HPDKI"><span><b>HPDKI</b><small>MESSENGER · DEPOK</small></span></a><a href="member-center.html">← Kembali ke Member Center</a></header><main class="mc-wrap mc-messenger-page"><section id="mcChat" class="hc-chat-section" aria-label="Messaging anggota">
+  <div class="hc-chat-head">
+   <div><div class="mc-kicker">KOMUNIKASI ANGGOTA</div><h2>HPDKI <em>Chat.</em></h2><p>Pesan langsung dan diskusi bersama anggota HPDKI Depok.</p></div>
+   <div class="hc-head-actions"><button id="hcEnableNotifications" class="hc-notify-btn" type="button">🔔 Suara aktif</button><span id="hcConnection" class="hc-connection">Menghubungkan…</span></div>
+  </div>
+  <div class="hc-chat-shell">
+   <aside class="hc-chat-sidebar">
+    <div class="hc-sidebar-top"><b>Percakapan</b><button id="hcNewChat" type="button" aria-expanded="false">＋ Chat baru</button></div>
+    <input id="hcConversationSearch" class="hc-v182-search" type="search" placeholder="Cari percakapan…" aria-label="Cari percakapan">
+    <div id="hcNewChatActions" class="hc-new-chat-actions" hidden><button type="button" id="hcChooseDirect">Chat pribadi</button><button type="button" id="hcChooseGroup">Buat grup</button></div>
+    <section id="hcGroupTools" class="hc-v182-tools" hidden><b>Kelola grup</b><form id="hcCreateGroupForm"><input id="hcGroupTitle" maxlength="80" minlength="3" required placeholder="Nama grup baru"><label for="hcGroupMemberSearch">Cari anggota</label><input id="hcGroupMemberSearch" type="search" placeholder="Ketik nama atau nomor anggota…"><div class="hc-member-select-head"><label>Pilih anggota grup</label><span id="hcSelectedCount">0 dipilih</span></div>
+      <label class="hc-select-all"><input id="hcSelectAllMembers" type="checkbox"><span><b>Pilih semua anggota</b><small>Tambahkan seluruh anggota aktif ke grup</small></span></label>
+      <div id="hcSelectedChips" class="hc-selected-chips" aria-live="polite"><span class="hc-chip-empty">Belum ada anggota dipilih</span></div>
+      <div id="hcGroupMemberList" class="hc-group-member-list" role="group" aria-label="Daftar anggota untuk grup"></div>
+      <select id="hcGroupMembers" multiple hidden aria-hidden="true"></select>
+      <small class="hc-member-help">Centang satu per satu atau gunakan Pilih semua anggota.</small><button type="submit">＋ Buat grup</button></form><div id="hcGroupManage" hidden><label for="hcGroupMemberAction">Anggota grup</label><select id="hcGroupMemberAction"></select><div class="hc-v182-actions"><button id="hcGroupAddMember" type="button">Tambah</button><button id="hcGroupRemoveMember" type="button">Keluarkan</button></div></div><small id="hcGroupStatus" role="status"></small></section>
+    <div id="hcMemberPicker" class="hc-member-picker" hidden>
+     <label for="hcMemberSelect">Pilih anggota</label><select id="hcMemberSelect"><option value="">Memuat anggota…</option></select>
+     <button id="hcStartDirect" type="button">Mulai chat pribadi</button>
+    </div>
+    <div id="hcConversationList" class="hc-conversation-list"><div class="hc-empty">Memuat percakapan…</div></div>
+   </aside>
+   <section class="hc-chat-main">
+    <div id="hcChatBlank" class="hc-chat-blank"><div class="hc-blank-icon">✉</div><b>Pilih percakapan</b><span>Mulai percakapan dengan anggota HPDKI lainnya.</span></div>
+    <div id="hcActiveChat" class="hc-active-chat" hidden>
+     <header class="hc-active-head"><button id="hcBackToChats" type="button" class="hc-back-chats" aria-label="Kembali ke daftar percakapan">‹ Kembali</button><div class="hc-active-title"><b id="hcChatTitle">Percakapan</b><small id="hcChatSubtitle">HPDKI Depok</small></div><span id="hcTyping" aria-live="polite"></span><input id="hcMessageSearch" class="hc-v182-message-search" type="search" placeholder="Cari pesan…" aria-label="Cari pesan"><button id="hcDeleteChat" class="hc-delete-chat" type="button" title="Hapus percakapan">Hapus</button></header>
+     <div id="hcMessages" class="hc-messages" aria-live="polite"></div>
+     <div class="hc-composer-wrap">
+      <div id="hcAttachmentName" class="hc-attachment-name"></div>
+      <form id="hcComposer" class="hc-composer">
+       <div class="hc-input-pill">
+        <button id="hcEmoji" class="hc-emoji" type="button" title="Emoji" aria-label="Pilih emoji">☺</button>
+        <textarea id="hcMessageInput" rows="1" maxlength="4000" placeholder="Ketik pesan…" aria-label="Tulis pesan" required></textarea>
+        <label class="hc-attach" title="Lampirkan foto, gambar, atau PDF" aria-label="Lampirkan file">＋<input id="hcFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden></label>
+       </div>
+       <button id="hcSend" type="submit" aria-label="Kirim pesan" title="Kirim">➤</button>
+      </form>
+      <small>Foto, gambar, dan PDF maksimal 10 MB. Pilih emoji melalui tombol ☺. Notifikasi browser memerlukan izin perangkat.</small>
+     </div>
+    </div>
+   </section>
+  </div>
+ </section></main><script src="assets/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/member-chat.js"></script><script src="assets/member-chat-v182.js"></script></body></html>
