@@ -1,0 +1,8 @@
+{
+  "appId": "id.or.hpdki.depok",
+  "appName": "HPDKI Depok",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
