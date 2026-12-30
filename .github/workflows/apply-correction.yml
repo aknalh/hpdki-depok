@@ -1,0 +1,57 @@
+name: Apply HPDKI GitHub correction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-correction:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate and extract correction ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_FILE="$(find . -maxdepth 2 -type f -name 'HPDKI_Depok_V18_5_5_GITHUB_CORRECTION.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Correction ZIP not found in repository root."
+            exit 1
+          fi
+          mkdir -p /tmp/hpdki-correction
+          unzip -q "$ZIP_FILE" -d /tmp/hpdki-correction
+          SRC="/tmp/hpdki-correction/HPDKI_Depok_V18_5_5_GITHUB_CORRECTION"
+          test -d "$SRC/assets"
+          test -f "$SRC/scripts/prepare-web.mjs"
+          cp -a "$SRC/assets/." ./assets/
+          mkdir -p ./scripts
+          cp "$SRC/scripts/prepare-web.mjs" ./scripts/prepare-web.mjs
+          cp "$SRC/package.json" ./package.json
+          cp "$SRC/netlify.toml" ./netlify.toml
+          cp "$SRC/README_CORRECTION.md" ./README_CORRECTION.md
+
+      - name: Build static web output
+        run: |
+          node --version
+          npm install
+          npm run build:web
+          test -f www/index.html
+          test -f www/assets/style.css
+          test -f www/assets/config.js
+          test -f www/assets/entry.js
+
+      - name: Commit corrected project structure
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets scripts package.json netlify.toml README_CORRECTION.md www
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Prepare HPDKI V18.5.5 for Netlify and Capacitor"
+            git push
+          fi
